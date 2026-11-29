@@ -1,5 +1,10 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "composition": {
+    "format": "gitignore",
+    "fragmentRoot": "configs/vscodeignore/fragments",
+    "fragmentSuffix": ".vscodeignore"
+  },
   "areas": {
     "core": {
       "title": "Universal packaging surfaces",
