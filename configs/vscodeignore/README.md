@@ -79,11 +79,22 @@ many areas a tenant binds.
 
 ## The registry
 
-`registry.json` is the machine-readable membership catalog of the library:
-`schemaVersion`, and one entry per area carrying a human-readable `title`
-and the `concerns` the area publishes (`core` has none — the root fragment
-is the area). It answers exactly one question for consumers and the
-verifier: **which fragment identifiers exist in which area**.
+`registry.json` is the machine-readable contract catalog of the library:
+`schemaVersion`, a `composition` block binding the render contract of this
+family, and one entry per area carrying a human-readable `title` and the
+`concerns` the area publishes (`core` has none — the root fragment is the
+area). It answers exactly two questions for consumers and the verifier:
+**which fragment identifiers exist in which area**, and **under which
+format contract the family's governed region renders**.
+
+The `composition` block carries the format contract only:
+
+- `format` — the render algorithm family, chosen from the fleet's closed
+  algorithm vocabulary (`gitignore`); the interpreter stays
+  ecosystem-agnostic, the family name lives here, in the data.
+- `fragmentRoot` — the home-relative directory holding the fragment files.
+- `fragmentSuffix` — the suffix completing each fragment path:
+  `<fragmentRoot>/<id><fragmentSuffix>`.
 
 It deliberately carries nothing else:
 
@@ -98,6 +109,11 @@ It deliberately carries nothing else:
 - **No empty mirrors** — a concern row is born only when at least one
   pattern legitimately belongs to it, mirroring the territory registry's
   content-driven birth rule.
+- **No header or guard data** — the canonical header line, the
+  no-negation law, the per-composition overlap guard, and the coverage
+  probe are format laws of the fleet interpreter, never fields of this
+  catalog; the fragment bytes themselves are pinned through the bound
+  home revision, so the catalog needs no per-file hash list.
 
 ## Verification surface
 
